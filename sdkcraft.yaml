@@ -56,6 +56,9 @@ parts:
       git clone --depth 1 --branch "v${VERSION}" https://github.com/actions/runner.git .
     override-build: |
       cd src
+      # The runner build fails on any advisory published against one of its
+      # dependencies after the release, so a pinned version stops building.
+      sed -i 's|<NuGetAudit>true</NuGetAudit>|<NuGetAudit>false</NuGetAudit>|' Directory.Build.props
       ./dev.sh layout Release
       ./dev.sh package Release
 
